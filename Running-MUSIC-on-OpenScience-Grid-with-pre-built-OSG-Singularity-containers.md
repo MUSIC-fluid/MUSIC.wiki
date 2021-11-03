@@ -1,8 +1,8 @@
-This is one way of running MUSIC on OpenScience Grid (OSG), using pre-built OSG Singularity Containers
+This is one way of running MUSIC on OpenScience Grid (OSG), using pre-built OSG Singularity containers
 
 # How it works
 
-The idea is to tell HTCondor (the scheduler on OSG) to load a pre-built Singularity container on the compute node, such that the node effectively becomes a virtual machine, givin consistent access to the container's libraries.
+The idea is to tell HTCondor (the scheduler on OSG) to load a pre-built Singularity container on the compute node, such that the node effectively becomes a virtual machine. This provides a consistent and uniform access to libraries across different nodes.
 
 Example
 ```
@@ -11,14 +11,14 @@ Example
 #
 universe = vanilla
 
-# Make sure the compute node has singularity
+# Make sure the compute node has Singularity
 requirements = HAS_SINGULARITY == TRUE && OSG_HOST_KERNEL_VERSION >= 31000
 # Load this Singularity image on the node
 +SingularityImage = "/cvmfs/singularity.opensciencegrid.org/opensciencegrid/osgvo-ubuntu-20.04:latest"
 
-# Within the "virtual machine" resulting from loading the pre-built Singularity container, one can run any executable
+# Within the "virtual machine" resulting from loading the pre-built Singularity container, one can run anything. Here, it will run "run.sh"...
 executable = run.sh
-# 
+#... with the following arguments
 arguments = $(event_id) $(design_id)
 
 # Files to transfer to the virtual machine
@@ -36,7 +36,7 @@ request_cpus = 1
 request_memory = 2 GB
 request_disk = 3 GB
 
-# Let's queue ten jobs with the above specifications
+# We can loop over multiple parameters, effectively submitting multiple jobs
 queue event_id, design_id  from task_list.txt
 ```
 
