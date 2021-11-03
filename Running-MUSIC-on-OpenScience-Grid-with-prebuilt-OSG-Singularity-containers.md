@@ -76,7 +76,34 @@ https://support.opensciencegrid.org/support/solutions/articles/12000073449
 
 # How to compile the code on the OSG Singularity container
 
-There has to be a smarter way of doing it, but one option is to use the "submit" script described above. In that case, the "run.sh" script should only compile the code and copy it out.
+One can run the Singularity container on the login node to compile the code [see https://support.opensciencegrid.org/support/solutions/articles/12000024676-use-containers-on-the-osg#exploring-images-on-the-submit-host]
+```
+singularity shell \
+            --home $PWD:/srv \
+            --pwd /srv \
+            --bind /cvmfs \
+            --scratch /var/tmp \
+            --scratch /tmp \
+            --contain --ipc --pid \
+            /cvmfs/singularity.opensciencegrid.org/opensciencegrid/osgvo-ubuntu-20.04:latest
+
+
+# Create a temporary tmp directory, since the default one may not have enough diskspace for compilation
+mkdir tmp_tmp
+export TMPDIR=`readlink -f tmp_tmp`
+
+git clone https://github.com/MUSIC-fluid/MUSIC.git music
+cd music
+mkdir build
+cd build
+cmake ..
+make -Bj
+make install
+```
+
+This will create executables that can run on the specified OSG Singularity container.
+
+Another option is to use the "submit" script described in the previous sections. In that case, the "run.sh" script should only compile the code and copy it out.
 
 # Why not compile the code every time on the OSG Singularity container?
 
