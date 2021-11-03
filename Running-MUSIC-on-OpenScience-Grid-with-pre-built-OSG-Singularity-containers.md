@@ -4,7 +4,7 @@ This is one way of running MUSIC on OpenScience Grid (OSG), using pre-built OSG 
 
 The idea is to tell HTCondor (the scheduler on OSG) to load a pre-built Singularity container on the compute node, such that the node effectively becomes a virtual machine. This provides a consistent and uniform access to libraries across different nodes.
 
-Example
+Example for "submit" script
 ```
 #!/bin/bash
 
@@ -68,7 +68,16 @@ zip -9 -r outputs.zip outputs/*
 
 
 
-# The OSG Singularity Containers
+# The OSG Singularity containers
 
 They can be found here:
 https://support.opensciencegrid.org/support/solutions/articles/12000073449
+
+
+# How to compile the code on the OSG Singularity container
+
+There has to be a smarter way of doing it, but one option is to use the "submit" script described above. In that case, the "run.sh" script should only compile the code and copy it out.
+
+# Why not compile the code every time on the OSG Singularity container?
+
+First, because it can be slow. Second, compilation doesn't work on every node, because CMake might use the /tmp/ directory, and this directory may not be available on every node. I'm sure there are work around.
