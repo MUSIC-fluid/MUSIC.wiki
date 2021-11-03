@@ -80,4 +80,4 @@ There has to be a smarter way of doing it, but one option is to use the "submit"
 
 # Why not compile the code every time on the OSG Singularity container?
 
-First, because it can be slow. Second, compilation doesn't work on every node, because CMake might use the /tmp/ directory, and this directory may not be available on every node. I'm sure there are work around.
+First, because it can be slow. Second, compilation might not work on every node, because CMake might use the /tmp/ directory, and this directory may not be available on every node (though I'm sure there are work around).
