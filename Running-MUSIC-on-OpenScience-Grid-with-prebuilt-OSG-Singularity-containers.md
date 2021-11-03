@@ -1,8 +1,8 @@
-This is one way of running MUSIC on OpenScience Grid (OSG), using pre-built OSG Singularity containers
+This is one way of running MUSIC on OpenScience Grid (OSG), using prebuilt OSG Singularity containers
 
 # How it works
 
-The idea is to tell HTCondor (the scheduler on OSG) to load a pre-built Singularity container on the compute node, such that the node effectively becomes a virtual machine. This provides a consistent and uniform access to libraries across different nodes.
+The idea is to tell HTCondor (the scheduler on OSG) to load a prebuilt Singularity container on the compute node, such that the node effectively becomes a virtual machine. This provides a consistent and uniform access to libraries across different nodes.
 
 Example for "submit" script
 ```
@@ -16,13 +16,13 @@ requirements = HAS_SINGULARITY == TRUE && OSG_HOST_KERNEL_VERSION >= 31000
 # Load this Singularity image on the node
 +SingularityImage = "/cvmfs/singularity.opensciencegrid.org/opensciencegrid/osgvo-ubuntu-20.04:latest"
 
-# Within the "virtual machine" resulting from loading the pre-built Singularity container, one can run anything. Here, it will run "run.sh"...
+# Within the "virtual machine" resulting from loading the prebuilt Singularity container, one can run anything. Here, it will run "run.sh"...
 executable = run.sh
 #... with the following arguments
 arguments = $(event_id) $(design_id)
 
 # Files to transfer to the virtual machine
-# Note that we need to have pre-built MUSIC on this virtual machine (inconvenient, but only need to do it once)
+# Note that we need to have prebuilt MUSIC on this virtual machine (inconvenient, but only need to do it once)
 transfer_input_files = .../compiled_for_osgvo-ubuntu-20.04/MUSIChydro, .../compiled_for_osgvo-ubuntu-20.04/libmusic.so, .../music_initial_condition$(event_id).txt, .../eos.zip
 transfer_output_files = outputs.zip
 transfer_output_remaps = " outputs.zip = results/design_$(design_id)/$(event_id)/outputs.zip "
@@ -80,4 +80,4 @@ There has to be a smarter way of doing it, but one option is to use the "submit"
 
 # Why not compile the code every time on the OSG Singularity container?
 
-First, because it can be slow. Second, compilation might not work on every node, because CMake might use the /tmp/ directory, and this directory may not be available on every node (though I'm sure there are work around).
+First, because it can be slow. Second, compilation might not work on every node, because CMake might use the /tmp/ directory, and this directory may not be available on every node (though I'm sure there are workarounds).
